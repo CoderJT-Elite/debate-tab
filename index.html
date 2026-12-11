@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DebateTab: League Speaker Standings</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:70rem;margin:1.5rem auto;padding:0 1rem;color:#1a1a1a}
+  h1{margin:0 0 .2rem} .sub{color:#555;margin:0 0 1rem}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #ddd;padding:0}
+  th{background:#f3f3f3;padding:.35rem .4rem;font-size:.85rem;text-align:left}
+  td input{width:100%;box-sizing:border-box;border:0;padding:.4rem;font:inherit;background:transparent}
+  td input:focus{outline:2px solid #1a56db;background:#f5f9ff}
+  td.r input{text-align:center} td.res{padding:.35rem .5rem;text-align:right;font-variant-numeric:tabular-nums;background:#fafafa;white-space:nowrap}
+  td.place{text-align:center;font-weight:700;background:#fafafa;min-width:3.5rem}
+  .tie{display:block;font-size:.7rem;color:#a15c00;font-weight:600}
+  .bar{margin:.8rem 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  button{padding:.5rem .9rem;font-size:1rem;cursor:pointer}
+  .note{font-size:.88rem;color:#555;margin-top:1rem}
+  .x{border:0;background:none;color:#a00;cursor:pointer;padding:.3rem}
+  @media print{.bar,.x,.note{display:none}}
+</style>
+</head>
+<body>
+<h1>DebateTab</h1>
+<p class="sub">Type each debater's speaker points into the grid. Standings update as you type. Leave a round empty, or type F, for a forfeit.</p>
+
+<div class="bar">
+  <button id="add">+ Add debater</button>
+  <label>Drop lowest <input type="number" id="drop" value="2" min="0" max="6" style="width:3.5rem"> scores</label>
+  <button id="csv">Download standings</button>
+  <button id="print">Print</button>
+  <button id="clear">Clear all</button>
+</div>
+
+<table id="grid">
+  <thead><tr><th>Place</th><th>Name</th><th>School</th>
+    <th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th>
+    <th>Average</th><th>Forfeits</th><th></th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<p class="note"><strong>Tip:</strong> you can copy rows from a spreadsheet (Excel or Google Sheets, columns Name, School, then the rounds) and paste into the first Name cell. Your entries are saved in this browser, and nothing is sent anywhere.<br>
+Forfeits are filled in with the debater's average over the rounds actually debated; then the lowest scores are dropped. Ties are broken by total points, then fewer forfeits, then highest single score. Check this against the league's written rules.</p>
+
+<script src="tabulate.js"></script>
+<script>
+const ROUNDS = 8, KEY = 'debatetab-v1';
+const tbody = document.querySelector('#grid tbody');
+
+function addRow(vals = []) {
+  const tr = document.createElement('tr');
+  let h = '<td class="place"></td><td><input class="nm" placeholder="Name"></td><td><input class="sc" placeholder="School"></td>';
+  for (let i = 0; i < ROUNDS; i++) h += '<td class="r"><input class="rd" inputmode="decimal"></td>';
+  h += '<td class="res avg"></td><td class="res fo"></td><td><button class="x" title="Remove">✕</button></td>';
+  tr.innerHTML = h;
+  const ins = tr.querySelectorAll('input');
+  vals.forEach((v, i) => { if (ins[i]) ins[i].value = v; });
+  tr.querySelector('.x').onclick = () => { tr.remove(); update(); };
+  tbody.appendChild(tr);
+  return tr;
+}
+
+function readRows() {
+  return [...tbody.rows].map(tr => {
+    const ins = tr.querySelectorAll('input');
+    return { tr, name: ins[0].value.trim(), school: ins[1].value.trim(),
+      rounds: [...ins].slice(2).map(i => { const s = i.value.trim(); return s === '' || /^[fx]/i.test(s) ? null : Number(s); }) };
+  });
+}
+
+function update() {
+  const drop = Number(document.getElementById('drop').value);
+  const rows = readRows();
+  const active = rows.filter(r => r.name || r.rounds.some(x => x !== null));
+  const ranked = rank(active, { drop });
+  rows.forEach(r => { r.tr.querySelector('.place').textContent = ''; r.tr.querySelector('.avg').textContent = ''; r.tr.querySelector('.fo').textContent = ''; });
+  ranked.forEach(x => {
+    const tr = x.tr;
+    tr.querySelector('.place').innerHTML = x.place + (x.tied ? '<span class="tie">tie</span>' : '');
+    tr.querySelector('.avg').textContent = x.average.toFixed(2);
+    tr.querySelector('.fo').textContent = x.forfeits || '';
+  });
+  // show standings order visually: sort rows by place
+  [...ranked].reverse().forEach(x => tbody.insertBefore(x.tr, tbody.firstChild));
+  localStorage.setItem(KEY, JSON.stringify({ drop, rows: readRows().map(r => [r.name, r.school, ...[...r.tr.querySelectorAll('.rd')].map(i => i.value)]) }));
+}
+
+// Re-sort only when the user leaves a cell, so rows do not jump while typing.
+tbody.addEventListener('input', () => { updateNoSort(); });
+tbody.addEventListener('focusout', () => setTimeout(() => { if (!tbody.contains(document.activeElement)) update(); }, 0));
+function updateNoSort() {
+  const drop = Number(document.getElementById('drop').value);
+  const rows = readRows();
+  const active = rows.filter(r => r.name || r.rounds.some(x => x !== null));
+  const ranked = rank(active, { drop });
+  rows.forEach(r => { r.tr.querySelector('.place').textContent = ''; r.tr.querySelector('.avg').textContent = ''; r.tr.querySelector('.fo').textContent = ''; });
+  ranked.forEach(x => {
+    x.tr.querySelector('.place').innerHTML = x.place + (x.tied ? '<span class="tie">tie</span>' : '');
+    x.tr.querySelector('.avg').textContent = x.average.toFixed(2);
+    x.tr.querySelector('.fo').textContent = x.forfeits || '';
+  });
+}
+
+// Paste from a spreadsheet (tab-separated) or CSV into any cell.
+tbody.addEventListener('paste', e => {
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  if (!/[\t\n]/.test(text) && !text.includes(',')) return;
+  e.preventDefault();
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  const first = lines[0].toLowerCase();
+  if (first.startsWith('name')) lines.shift();
+  const startTr = e.target.closest('tr');
+  let tr = startTr;
+  const startCol = [...startTr.querySelectorAll('input')].indexOf(e.target);
+  lines.forEach((line, li) => {
+    const cells = line.split(line.includes('\t') ? '\t' : ',');
+    if (!tr) tr = addRow();
+    const ins = tr.querySelectorAll('input');
+    cells.forEach((c, ci) => { if (ins[startCol + ci]) ins[startCol + ci].value = c.trim(); });
+    tr = tr.nextElementSibling;
+  });
+  update();
+});
+
+document.getElementById('add').onclick = () => { addRow().querySelector('input').focus(); };
+document.getElementById('drop').onchange = update;
+document.getElementById('print').onclick = () => print();
+document.getElementById('clear').onclick = () => { if (confirm('Clear every debater?')) { tbody.innerHTML = ''; for (let i = 0; i < 6; i++) addRow(); update(); } };
+document.getElementById('csv').onclick = () => {
+  const drop = Number(document.getElementById('drop').value);
+  const ranked = rank(readRows().filter(r => r.name), { drop });
+  const lines = ['place,name,school,average,total,forfeits'];
+  ranked.forEach(r => lines.push([r.place, r.name, r.school, r.average.toFixed(2), r.total.toFixed(2), r.forfeits].map(x => '"' + x + '"').join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+  a.download = 'standings.csv'; a.click();
+};
+
+// Load saved state, or a few empty rows.
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s) { document.getElementById('drop').value = s.drop; s.rows.forEach(r => addRow(r)); }
+} catch (e) {}
+while (tbody.rows.length < 6) addRow();
+update();
+</script>
+</body>
+</html>
