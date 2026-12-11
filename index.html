@@ -3,148 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DebateTab: League Speaker Standings</title>
+<title>DebateTab</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body{font:16px/1.5 system-ui,sans-serif;max-width:70rem;margin:1.5rem auto;padding:0 1rem;color:#1a1a1a}
-  h1{margin:0 0 .2rem} .sub{color:#555;margin:0 0 1rem}
-  table{border-collapse:collapse;width:100%}
-  th,td{border:1px solid #ddd;padding:0}
-  th{background:#f3f3f3;padding:.35rem .4rem;font-size:.85rem;text-align:left}
-  td input{width:100%;box-sizing:border-box;border:0;padding:.4rem;font:inherit;background:transparent}
-  td input:focus{outline:2px solid #1a56db;background:#f5f9ff}
-  td.r input{text-align:center} td.res{padding:.35rem .5rem;text-align:right;font-variant-numeric:tabular-nums;background:#fafafa;white-space:nowrap}
-  td.place{text-align:center;font-weight:700;background:#fafafa;min-width:3.5rem}
-  .tie{display:block;font-size:.7rem;color:#a15c00;font-weight:600}
-  .bar{margin:.8rem 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-  button{padding:.5rem .9rem;font-size:1rem;cursor:pointer}
-  .note{font-size:.88rem;color:#555;margin-top:1rem}
-  .x{border:0;background:none;color:#a00;cursor:pointer;padding:.3rem}
-  @media print{.bar,.x,.note{display:none}}
+  :root{--ink:#1A2235;--mute:#5b647a;--line:#d9dde6;--accent:#1F3FBF;--bg:#F4F5F8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .app{max-width:1180px;margin:0 auto;padding:32px 24px 48px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+  h1{margin:0;font-size:28px;font-weight:800}
+  #league{font:600 16px 'Public Sans',sans-serif;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mute);padding:4px 0;width:18rem;max-width:100%}
+  #league:hover,#league:focus{border-bottom-color:var(--line);outline:none}
+  button,.btn{font:700 15px 'Public Sans',sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid #cfd5e2;background:#fff;color:var(--ink);cursor:pointer}
+  button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8FA3F5;outline-offset:2px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;padding:28px 32px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+  h2{margin:2px 0 16px;font-size:28px;font-weight:800}
+  .rounds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .rounds button{min-height:40px;min-width:44px;padding:0 12px;border-width:2px}
+  .rounds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .rounds button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+  .line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef0f4}
+  .line input.nm{flex:1;min-width:0;border:0;background:transparent;font:600 18px 'Public Sans',sans-serif;color:var(--ink);padding:8px 0}
+  .line input.sc{width:9ch;border:0;background:transparent;font:400 14px 'Public Sans',sans-serif;color:var(--mute);padding:8px 0}
+  .line input.pts{width:88px;height:52px;text-align:center;border:2px solid #cfd5e2;border-radius:10px;font:700 24px 'Public Sans',sans-serif;color:var(--ink);background:#fff}
+  .line input.pts.bad{border-color:#C0262D}
+  .line .x{min-height:36px;width:36px;padding:0;border:0;background:none;color:#8a92a6;font-size:20px}
+  .row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid #eef0f4}
+  .row .pl{font-size:24px;font-weight:800}.row .n{font-size:19px;font-weight:700}.row .a{font-size:22px;font-weight:800;text-align:right}
+  .row .w{grid-column:2/4;font-size:14px;color:var(--mute);margin-top:-6px}
+  .x2{color:#9aa1b0;text-decoration:line-through}
+  .tie{font-size:12px;font-weight:700;color:#8a5a00;margin-left:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
+  select{font:600 14px 'Public Sans',sans-serif;min-height:40px;border-radius:8px;border:2px solid #cfd5e2;background:#fff;padding:0 8px}
+  .empty{color:var(--mute);padding:24px 0}
+  .tip{margin-top:20px;font-size:14px;color:var(--mute)}
+  #sheet{display:none}
+  @media print{
+    body{background:#fff}.app{display:none}
+    #sheet{display:flex;flex-direction:column;align-items:center;padding:48px 0}
+    #sheet .e{font-size:13px;font-weight:700;letter-spacing:.08em;color:#5b647a;text-transform:uppercase}
+    #sheet h2{font-size:40px;margin:6px 0 24px}
+    #sheet .l{display:flex;justify-content:space-between;width:560px;padding:12px 0;border-bottom:1px solid #d9dde6;font-size:22px}
+    #sheet .l b:first-child{display:inline-block;width:44px}
+    #sheet .f{margin-top:24px;font-size:12px;color:#5b647a;max-width:560px}
+  }
 </style>
 </head>
 <body>
-<h1>DebateTab</h1>
-<p class="sub">Type each debater's speaker points into the grid. Standings update as you type. Leave a round empty, or type F, for a forfeit.</p>
-
-<div class="bar">
-  <button id="add">+ Add debater</button>
-  <label>Drop lowest <input type="number" id="drop" value="2" min="0" max="6" style="width:3.5rem"> scores</label>
-  <button id="csv">Download standings</button>
-  <button id="print">Print</button>
-  <button id="clear">Clear all</button>
+<div class="app">
+  <header>
+    <div><h1>DebateTab</h1><input id="league" aria-label="League name" value="Your league name"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="newBtn">Clear all</button><button id="printBtn" class="p">Print results</button></div>
+  </header>
+  <div class="grid">
+    <section class="card" aria-labelledby="entryH">
+      <div class="eyebrow" id="roundLabel">Round 1</div>
+      <h2 id="entryH">Enter scores</h2>
+      <div class="rounds" id="rounds" role="group" aria-label="Round"></div>
+      <div id="entry"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button id="addBtn">+ Add debater</button><button id="nextBtn" class="p">Next round</button></div>
+      <p class="tip">Press Enter to go to the next debater. Type F for a forfeit. Copy rows from Google Sheets (name, school, then the scores) and paste into any name box.</p>
+    </section>
+    <section class="card" aria-labelledby="standH">
+      <div class="eyebrow">So far</div>
+      <h2 id="standH">Standings</h2>
+      <div id="stand"></div>
+      <div class="meta"><label>Drop the lowest <select id="drop"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select> scores</label><span>of 8 rounds. Struck-out scores don't count.</span></div>
+    </section>
+  </div>
 </div>
 
-<table id="grid">
-  <thead><tr><th>Place</th><th>Name</th><th>School</th>
-    <th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th>
-    <th>Average</th><th>Forfeits</th><th></th></tr></thead>
-  <tbody></tbody>
-</table>
-
-<p class="note"><strong>Tip:</strong> you can copy rows from a spreadsheet (Excel or Google Sheets, columns Name, School, then the rounds) and paste into the first Name cell. Your entries are saved in this browser, and nothing is sent anywhere.<br>
-Forfeits are filled in with the debater's average over the rounds actually debated; then the lowest scores are dropped. Ties are broken by total points, then fewer forfeits, then highest single score. Check this against the league's written rules.</p>
+<div id="sheet" aria-hidden="true"></div>
 
 <script src="tabulate.js"></script>
 <script>
-const ROUNDS = 8, KEY = 'debatetab-v1';
-const tbody = document.querySelector('#grid tbody');
+const ROUNDS = 8, KEY = 'debatetab-v2';
+let S = { league: 'Your league name', drop: 2, round: 0, debs: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function addRow(vals = []) {
-  const tr = document.createElement('tr');
-  let h = '<td class="place"></td><td><input class="nm" placeholder="Name"></td><td><input class="sc" placeholder="School"></td>';
-  for (let i = 0; i < ROUNDS; i++) h += '<td class="r"><input class="rd" inputmode="decimal"></td>';
-  h += '<td class="res avg"></td><td class="res fo"></td><td><button class="x" title="Remove">✕</button></td>';
-  tr.innerHTML = h;
-  const ins = tr.querySelectorAll('input');
-  vals.forEach((v, i) => { if (ins[i]) ins[i].value = v; });
-  tr.querySelector('.x').onclick = () => { tr.remove(); update(); };
-  tbody.appendChild(tr);
-  return tr;
+function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.debs) S = s; } catch(e){}
+  if (!S.debs.length) for (let i = 0; i < 4; i++) S.debs.push(blank()); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function blank(){ return { name: '', school: '', s: Array(ROUNDS).fill('') }; }
+
+function val(x){ const t = String(x).trim(); if (t === '') return undefined; if (/^[fx]/i.test(t)) return null; const n = Number(t); return Number.isNaN(n) ? undefined : n; }
+
+function compute(){
+  const keep = ROUNDS - S.drop;
+  const list = S.debs.filter(d => d.name.trim()).map(d => {
+    const rounds = d.s.map(val).filter(v => v !== undefined);
+    return { name: d.name.trim(), school: d.school.trim(), rounds, drop: Math.max(0, rounds.length - keep), rawScores: d.s };
+  }).filter(d => d.rounds.length);
+  return rank(list, { drop: S.drop });
 }
 
-function readRows() {
-  return [...tbody.rows].map(tr => {
-    const ins = tr.querySelectorAll('input');
-    return { tr, name: ins[0].value.trim(), school: ins[1].value.trim(),
-      rounds: [...ins].slice(2).map(i => { const s = i.value.trim(); return s === '' || /^[fx]/i.test(s) ? null : Number(s); }) };
-  });
+function shown(r){
+  // list scores in entry order, striking dropped ones; F shown as F
+  const vals = r.rawScores.map(val), played = vals.filter(v => typeof v === 'number');
+  const m = played.reduce((a,b)=>a+b,0) / (played.length || 1);
+  const f = vals.map(v => v === undefined ? undefined : (v === null ? m : v));
+  const idx = f.map((v,i)=>[v,i,vals[i]===null?1:0]).filter(x=>x[0]!==undefined).sort((a,b)=>a[0]-b[0]||a[2]-b[2]).slice(0, r.dropped.length).map(x=>x[1]);
+  return vals.map((v,i)=> v === undefined ? '' : (idx.includes(i) ? '<span class="x2">'+(v===null?'F':v)+'</span>' : (v===null?'F':v))).filter(Boolean).join(' · ');
 }
 
-function update() {
-  const drop = Number(document.getElementById('drop').value);
-  const rows = readRows();
-  const active = rows.filter(r => r.name || r.rounds.some(x => x !== null));
-  const ranked = rank(active, { drop });
-  rows.forEach(r => { r.tr.querySelector('.place').textContent = ''; r.tr.querySelector('.avg').textContent = ''; r.tr.querySelector('.fo').textContent = ''; });
-  ranked.forEach(x => {
-    const tr = x.tr;
-    tr.querySelector('.place').innerHTML = x.place + (x.tied ? '<span class="tie">tie</span>' : '');
-    tr.querySelector('.avg').textContent = x.average.toFixed(2);
-    tr.querySelector('.fo').textContent = x.forfeits || '';
-  });
-  // show standings order visually: sort rows by place
-  [...ranked].reverse().forEach(x => tbody.insertBefore(x.tr, tbody.firstChild));
-  localStorage.setItem(KEY, JSON.stringify({ drop, rows: readRows().map(r => [r.name, r.school, ...[...r.tr.querySelectorAll('.rd')].map(i => i.value)]) }));
+function render(){
+  $('league').value = S.league; $('drop').value = String(S.drop);
+  $('roundLabel').textContent = 'Round ' + (S.round + 1) + ' of ' + ROUNDS;
+  $('rounds').innerHTML = Array.from({length: ROUNDS}, (_, i) => {
+    const done = S.debs.some(d => d.s[i] !== '');
+    return '<button data-r="'+i+'" aria-pressed="'+(i===S.round)+'" aria-label="Round '+(i+1)+(done?' (has scores)':'')+'">'+(i+1)+(done&&i!==S.round?'<span class="dot"></span>':'')+'</button>';
+  }).join('');
+  $('entry').innerHTML = S.debs.map((d, i) => {
+    const bad = d.s[S.round] !== '' && val(d.s[S.round]) === undefined;
+    return '<div class="line"><input class="nm" data-i="'+i+'" data-f="name" placeholder="Debater name" value="'+esc(d.name)+'" aria-label="Debater name">'
+      + '<input class="sc" data-i="'+i+'" data-f="school" placeholder="School" value="'+esc(d.school)+'" aria-label="School">'
+      + '<input class="pts'+(bad?' bad':'')+'" data-i="'+i+'" data-f="pts" inputmode="decimal" value="'+esc(d.s[S.round])+'" aria-label="Round '+(S.round+1)+' score for '+esc(d.name||'debater')+'">'
+      + '<button class="x" data-del="'+i+'" aria-label="Remove '+esc(d.name||'debater')+'">&times;</button></div>';
+  }).join('');
+  updateStand();
 }
 
-// Re-sort only when the user leaves a cell, so rows do not jump while typing.
-tbody.addEventListener('input', () => { updateNoSort(); });
-tbody.addEventListener('focusout', () => setTimeout(() => { if (!tbody.contains(document.activeElement)) update(); }, 0));
-function updateNoSort() {
-  const drop = Number(document.getElementById('drop').value);
-  const rows = readRows();
-  const active = rows.filter(r => r.name || r.rounds.some(x => x !== null));
-  const ranked = rank(active, { drop });
-  rows.forEach(r => { r.tr.querySelector('.place').textContent = ''; r.tr.querySelector('.avg').textContent = ''; r.tr.querySelector('.fo').textContent = ''; });
-  ranked.forEach(x => {
-    x.tr.querySelector('.place').innerHTML = x.place + (x.tied ? '<span class="tie">tie</span>' : '');
-    x.tr.querySelector('.avg').textContent = x.average.toFixed(2);
-    x.tr.querySelector('.fo').textContent = x.forfeits || '';
-  });
+function updateStand(){
+  const r = compute();
+  $('stand').innerHTML = r.length ? r.map(x => '<div class="row"><span class="pl">'+x.place+'</span><span class="n">'+esc(x.name)+(x.tied?'<span class="tie">tie</span>':'')+'</span><span class="a">'+x.average.toFixed(2)+'</span><span class="w">'+shown(x)+(x.forfeits?' · '+x.forfeits+' forfeit'+(x.forfeits>1?'s':'')+' filled in':'')+'</span></div>').join('')
+    : '<p class="empty">Enter a name and a score to see the standings.</p>';
+  $('sheet').innerHTML = '<div class="e">'+esc(S.league)+'</div><h2>Speaker results</h2>' + r.map(x => '<div class="l"><span><b>'+x.place+'</b>'+esc(x.name)+(x.school?' <span style="color:#5b647a;font-size:16px">'+esc(x.school)+'</span>':'')+'</span><b>'+x.average.toFixed(2)+'</b></div>').join('')
+    + '<div class="f">Average of each debater\'s best '+(ROUNDS-S.drop)+' of '+ROUNDS+' rounds. Forfeits count as the debater\'s own average over the rounds they debated.</div>';
 }
 
-// Paste from a spreadsheet (tab-separated) or CSV into any cell.
-tbody.addEventListener('paste', e => {
+// events
+$('rounds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.round = Number(b.dataset.r); save(); render(); } });
+$('entry').addEventListener('input', e => {
+  const t = e.target, i = Number(t.dataset.i), f = t.dataset.f; if (f === undefined) return;
+  if (f === 'pts') { S.debs[i].s[S.round] = t.value; t.classList.toggle('bad', t.value.trim() !== '' && val(t.value) === undefined); }
+  else S.debs[i][f] = t.value;
+  save(); updateStand();
+});
+$('entry').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.classList.contains('pts')) return;
+  e.preventDefault();
+  const all = [...document.querySelectorAll('#entry .pts')], k = all.indexOf(e.target);
+  (all[k + 1] || $('nextBtn')).focus();
+});
+$('entry').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { S.debs.splice(Number(b.dataset.del), 1); if (!S.debs.length) S.debs.push(blank()); save(); render(); } });
+$('entry').addEventListener('paste', e => {
   const text = (e.clipboardData || window.clipboardData).getData('text');
-  if (!/[\t\n]/.test(text) && !text.includes(',')) return;
+  if (!/[\t\n]/.test(text)) return;
   e.preventDefault();
   const lines = text.split(/\r?\n/).filter(l => l.trim());
-  const first = lines[0].toLowerCase();
-  if (first.startsWith('name')) lines.shift();
-  const startTr = e.target.closest('tr');
-  let tr = startTr;
-  const startCol = [...startTr.querySelectorAll('input')].indexOf(e.target);
-  lines.forEach((line, li) => {
-    const cells = line.split(line.includes('\t') ? '\t' : ',');
-    if (!tr) tr = addRow();
-    const ins = tr.querySelectorAll('input');
-    cells.forEach((c, ci) => { if (ins[startCol + ci]) ins[startCol + ci].value = c.trim(); });
-    tr = tr.nextElementSibling;
+  if (/^name\b/i.test(lines[0])) lines.shift();
+  let i = Number(e.target.dataset.i) || 0;
+  lines.forEach(line => {
+    const c = line.split('\t').map(x => x.trim());
+    if (!S.debs[i]) S.debs.push(blank());
+    S.debs[i] = { name: c[0] || '', school: c[1] || '', s: Array.from({length: ROUNDS}, (_, k) => c[2 + k] || '') };
+    i++;
   });
-  update();
+  save(); render();
 });
+$('addBtn').onclick = () => { S.debs.push(blank()); save(); render(); const n = document.querySelectorAll('#entry .nm'); n[n.length - 1].focus(); };
+$('nextBtn').onclick = () => { if (S.round < ROUNDS - 1) { S.round++; save(); render(); const p = document.querySelector('#entry .pts'); if (p) p.focus(); } };
+$('drop').onchange = () => { S.drop = Number($('drop').value); save(); updateStand(); };
+$('league').oninput = () => { S.league = $('league').value; save(); updateStand(); };
+$('printBtn').onclick = () => print();
+$('newBtn').onclick = () => { if (confirm('Clear every debater and score?')) { S = { league: S.league, drop: S.drop, round: 0, debs: [blank(), blank(), blank(), blank()] }; save(); render(); } };
 
-document.getElementById('add').onclick = () => { addRow().querySelector('input').focus(); };
-document.getElementById('drop').onchange = update;
-document.getElementById('print').onclick = () => print();
-document.getElementById('clear').onclick = () => { if (confirm('Clear every debater?')) { tbody.innerHTML = ''; for (let i = 0; i < 6; i++) addRow(); update(); } };
-document.getElementById('csv').onclick = () => {
-  const drop = Number(document.getElementById('drop').value);
-  const ranked = rank(readRows().filter(r => r.name), { drop });
-  const lines = ['place,name,school,average,total,forfeits'];
-  ranked.forEach(r => lines.push([r.place, r.name, r.school, r.average.toFixed(2), r.total.toFixed(2), r.forfeits].map(x => '"' + x + '"').join(',')));
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-  a.download = 'standings.csv'; a.click();
-};
-
-// Load saved state, or a few empty rows.
-try {
-  const s = JSON.parse(localStorage.getItem(KEY));
-  if (s) { document.getElementById('drop').value = s.drop; s.rows.forEach(r => addRow(r)); }
-} catch (e) {}
-while (tbody.rows.length < 6) addRow();
-update();
+load(); render();
 </script>
 </body>
 </html>

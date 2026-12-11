@@ -40,7 +40,7 @@ function tabulate(rounds, opts = {}) {
 
 // debaters: [{name, school, rounds:[...]}] -> ranked list with ties flagged.
 function rank(debaters, opts = {}) {
-  const rows = debaters.map((d) => ({ ...d, ...tabulate(d.rounds, opts) }));
+  const rows = debaters.map((d) => ({ ...d, ...tabulate(d.rounds, { ...opts, drop: d.drop ?? opts.drop }) }));
   // Tiebreak (assumed, change if the league differs): average, then total, then fewer forfeits, then highest single score.
   rows.sort(
     (a, b) =>
