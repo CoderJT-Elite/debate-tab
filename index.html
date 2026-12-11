@@ -9,47 +9,62 @@
   :root{--ink:#1A2235;--mute:#5b647a;--line:#d9dde6;--accent:#1F3FBF;--bg:#F4F5F8}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-  .app{max-width:1180px;margin:0 auto;padding:32px 24px 48px}
+  .app{max-width:1240px;margin:0 auto;padding:32px 24px 48px}
   header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
   h1{margin:0;font-size:28px;font-weight:800}
   #league{font:600 16px 'Public Sans',sans-serif;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mute);padding:4px 0;width:18rem;max-width:100%}
   #league:hover,#league:focus{border-bottom-color:var(--line);outline:none}
-  button,.btn{font:700 15px 'Public Sans',sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid #cfd5e2;background:#fff;color:var(--ink);cursor:pointer}
+  button{font:700 15px 'Public Sans',sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid #cfd5e2;background:#fff;color:var(--ink);cursor:pointer}
   button.p{background:var(--accent);border-color:var(--accent);color:#fff}
-  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8FA3F5;outline-offset:2px}
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  button.sm{min-height:36px;padding:0 12px;font-size:14px}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8FA3F5;outline-offset:2px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
   .card{background:#fff;border-radius:16px;padding:28px 32px}
   .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
   h2{margin:2px 0 16px;font-size:28px;font-weight:800}
-  .rounds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .rounds button{min-height:40px;min-width:44px;padding:0 12px;border-width:2px}
-  .rounds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .rounds button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
-  .line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef0f4}
-  .line input.nm{flex:1;min-width:0;border:0;background:transparent;font:600 18px 'Public Sans',sans-serif;color:var(--ink);padding:8px 0}
-  .line input.sc{width:9ch;border:0;background:transparent;font:400 14px 'Public Sans',sans-serif;color:var(--mute);padding:8px 0}
-  .line input.pts{width:88px;height:52px;text-align:center;border:2px solid #cfd5e2;border-radius:10px;font:700 24px 'Public Sans',sans-serif;color:var(--ink);background:#fff}
-  .line input.pts.bad{border-color:#C0262D}
-  .line .x{min-height:36px;width:36px;padding:0;border:0;background:none;color:#8a92a6;font-size:20px}
-  .row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid #eef0f4}
-  .row .pl{font-size:24px;font-weight:800}.row .n{font-size:19px;font-weight:700}.row .a{font-size:22px;font-weight:800;text-align:right}
-  .row .w{grid-column:2/4;font-size:14px;color:var(--mute);margin-top:-6px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .seg button{min-height:40px;padding:0 14px}
+  .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .seg .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+  .where{font-size:15px;color:var(--mute);margin:-4px 0 12px}
+  .team{border:1px solid #e4e7ee;border-radius:12px;padding:12px 16px;margin-bottom:12px}
+  .th{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:4px}
+  .th b{font-size:18px}.th small{color:var(--mute);font-size:13px;margin-left:8px}
+  .wl{display:flex;gap:6px}
+  .wl button{min-height:36px;width:44px;padding:0;font-size:15px}
+  .wl button[aria-pressed=true].w{background:#0F7B4D;border-color:#0F7B4D;color:#fff}
+  .wl button[aria-pressed=true].l{background:#B3261E;border-color:#B3261E;color:#fff}
+  .line{display:flex;align-items:center;gap:10px;padding:4px 0}
+  .line .side{width:44px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase}
+  .line .nm{flex:1;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .line .nm.none{color:#9aa1b0;font-weight:400}
+  input.pts{width:76px;height:46px;text-align:center;border:2px solid #cfd5e2;border-radius:10px;font:700 21px 'Public Sans',sans-serif;color:var(--ink);background:#fff}
+  input.pts.bad{border-color:#C0262D}
+  .row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid #eef0f4}
+  .row .pl{font-size:22px;font-weight:800}.row .n{font-size:18px;font-weight:700}.row .n small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+  .row .a{font-size:21px;font-weight:800;text-align:right}
+  .row .w{grid-column:2/4;font-size:14px;color:var(--mute);margin-top:-4px}
   .x2{color:#9aa1b0;text-decoration:line-through}
   .tie{font-size:12px;font-weight:700;color:#8a5a00;margin-left:6px}
-  .meta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
-  select{font:600 14px 'Public Sans',sans-serif;min-height:40px;border-radius:8px;border:2px solid #cfd5e2;background:#fff;padding:0 8px}
-  .empty{color:var(--mute);padding:24px 0}
-  .tip{margin-top:20px;font-size:14px;color:var(--mute)}
+  .meta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
+  select,input.t,textarea{font:600 15px 'Public Sans',sans-serif;min-height:40px;border-radius:8px;border:2px solid #cfd5e2;background:#fff;padding:0 10px;color:var(--ink)}
+  input.t{width:100%}textarea{width:100%;min-height:92px;padding:8px 10px;font-weight:400}
+  .rost{border:1px solid #e4e7ee;border-radius:12px;padding:12px 16px;margin-bottom:12px;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+  .rost .full{grid-column:1/3;display:flex;gap:8px}
+  .empty{color:var(--mute);padding:20px 0}
+  .tip{margin-top:16px;font-size:14px;color:var(--mute)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   #sheet{display:none}
   @media print{
     body{background:#fff}.app{display:none}
-    #sheet{display:flex;flex-direction:column;align-items:center;padding:48px 0}
+    #sheet{display:flex;flex-direction:column;align-items:center;padding:36px 0}
     #sheet .e{font-size:13px;font-weight:700;letter-spacing:.08em;color:#5b647a;text-transform:uppercase}
-    #sheet h2{font-size:40px;margin:6px 0 24px}
-    #sheet .l{display:flex;justify-content:space-between;width:560px;padding:12px 0;border-bottom:1px solid #d9dde6;font-size:22px}
-    #sheet .l b:first-child{display:inline-block;width:44px}
-    #sheet .f{margin-top:24px;font-size:12px;color:#5b647a;max-width:560px}
+    #sheet h2{font-size:34px;margin:6px 0 16px}
+    #sheet h3{font-size:20px;margin:28px 0 4px;width:600px}
+    #sheet .l{display:flex;justify-content:space-between;width:600px;padding:8px 0;border-bottom:1px solid #d9dde6;font-size:17px;break-inside:avoid}
+    #sheet .l b:first-child{display:inline-block;width:36px}
+    #sheet .f{margin-top:20px;font-size:12px;color:#5b647a;width:600px}
   }
 </style>
 </head>
@@ -57,122 +72,188 @@
 <div class="app">
   <header>
     <div><h1>DebateTab</h1><input id="league" aria-label="League name" value="Your league name"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="newBtn">Clear all</button><button id="printBtn" class="p">Print results</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="exBtn">Load example</button><button id="newBtn">Clear all</button><button id="printBtn" class="p">Print results</button></div>
   </header>
   <div class="grid">
     <section class="card" aria-labelledby="entryH">
-      <div class="eyebrow" id="roundLabel">Round 1</div>
+      <div class="eyebrow" id="eyebrow">Meet 1 &middot; Debate 1</div>
       <h2 id="entryH">Enter scores</h2>
-      <div class="rounds" id="rounds" role="group" aria-label="Round"></div>
-      <div id="entry"></div>
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button id="addBtn">+ Add debater</button><button id="nextBtn" class="p">Next round</button></div>
-      <p class="tip">Press Enter to go to the next debater. Type F for a forfeit. Copy rows from Google Sheets (name, school, then the scores) and paste into any name box.</p>
+      <div class="seg" role="group" aria-label="Mode"><button id="mEnter" aria-pressed="true">Enter scores</button><button id="mRoster" aria-pressed="false">Teams &amp; roster</button></div>
+      <div id="left"></div>
     </section>
     <section class="card" aria-labelledby="standH">
       <div class="eyebrow">So far</div>
       <h2 id="standH">Standings</h2>
+      <div class="seg" role="group" aria-label="Standings view" id="views"></div>
       <div id="stand"></div>
-      <div class="meta"><label>Drop the lowest <select id="drop"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select> scores</label><span>of 8 rounds. Struck-out scores don't count.</span></div>
+      <div class="meta"><label>Drop each speaker's lowest <select id="drop"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select> scores</label><span>of 8 rounds. Struck-out scores don't count.</span></div>
     </section>
   </div>
 </div>
-
 <div id="sheet" aria-hidden="true"></div>
 
 <script src="tabulate.js"></script>
 <script>
-const ROUNDS = 8, KEY = 'debatetab-v2';
-let S = { league: 'Your league name', drop: 2, round: 0, debs: [] };
+const ROUNDS = 8, KEY = 'debatetab-v3', SIDE = ['Aff', 'Aff', 'Neg', 'Neg'];
+const DEFAULT_SCHOOLS = ['Grand Blanc', 'Frankenmuth', 'Birch Run', 'Calvary Catholic'];
+let S = { league: 'Your league name', drop: 2, round: 0, mode: 'enter', view: 'speakers', filter: '', schools: DEFAULT_SCHOOLS.slice(), teams: [] };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const newTeam = (school, name, names) => ({ school: school || S.schools[0] || '', name: name || '', res: Array(ROUNDS).fill(''), m: [0,1,2,3].map(i => ({ name: (names && names[i]) || '', s: Array(ROUNDS).fill('') })) });
+const label = r => 'Meet ' + (Math.floor(r / 2) + 1) + ' · Debate ' + (r % 2 + 1);
 
-function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.debs) S = s; } catch(e){}
-  if (!S.debs.length) for (let i = 0; i < 4; i++) S.debs.push(blank()); }
+function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.teams) S = Object.assign(S, s); } catch(e){} }
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
-function blank(){ return { name: '', school: '', s: Array(ROUNDS).fill('') }; }
-
 function val(x){ const t = String(x).trim(); if (t === '') return undefined; if (/^[fx]/i.test(t)) return null; const n = Number(t); return Number.isNaN(n) ? undefined : n; }
 
-function compute(){
-  const keep = ROUNDS - S.drop;
-  const list = S.debs.filter(d => d.name.trim()).map(d => {
-    const rounds = d.s.map(val).filter(v => v !== undefined);
-    return { name: d.name.trim(), school: d.school.trim(), rounds, drop: Math.max(0, rounds.length - keep), rawScores: d.s };
-  }).filter(d => d.rounds.length);
+/* ---------- computation ---------- */
+function speakers(){
+  const keep = ROUNDS - S.drop, list = [];
+  S.teams.forEach(t => t.m.forEach((m, i) => {
+    if (!m.name.trim()) return;
+    const rounds = m.s.map(val).filter(v => v !== undefined);
+    if (!rounds.length) return;
+    list.push({ name: m.name.trim(), school: t.school, team: t.name, rounds, drop: Math.max(0, rounds.length - keep), rawScores: m.s });
+  }));
   return rank(list, { drop: S.drop });
 }
-
+function teamsRank(){
+  const rows = S.teams.filter(t => t.name.trim() || t.m.some(m => m.name.trim())).map(t => {
+    const w = t.res.filter(x => x === 'W').length, l = t.res.filter(x => x === 'L').length;
+    const pts = t.m.reduce((a, m) => a + m.s.map(val).filter(v => typeof v === 'number').reduce((x, y) => x + y, 0), 0);
+    return { name: t.name || '(unnamed team)', school: t.school, w, l, pts, res: t.res };
+  }).filter(r => r.w + r.l > 0 || r.pts > 0);
+  rows.sort((a, b) => b.w - a.w || b.pts - a.pts || a.l - b.l);
+  rows.forEach((r, i) => { const p = rows[i - 1]; r.place = p && p.w === r.w && p.pts === r.pts ? p.place : i + 1; });
+  return rows;
+}
+function schoolsRank(){
+  const tr = teamsRank();
+  const rows = S.schools.map(sc => {
+    const ts = tr.filter(t => t.school === sc);
+    const w = ts.reduce((a, t) => a + t.w, 0), l = ts.reduce((a, t) => a + t.l, 0), pts = ts.reduce((a, t) => a + t.pts, 0);
+    return { name: sc, teams: ts.length, w, l, pts, rate: w + l ? w / (w + l) : 0 };
+  }).filter(r => r.teams);
+  rows.sort((a, b) => b.rate - a.rate || b.pts - a.pts);
+  rows.forEach((r, i) => { const p = rows[i - 1]; r.place = p && p.rate === r.rate && p.pts === r.pts ? p.place : i + 1; });
+  return rows;
+}
 function shown(r){
-  // list scores in entry order, striking dropped ones; F shown as F
   const vals = r.rawScores.map(val), played = vals.filter(v => typeof v === 'number');
-  const m = played.reduce((a,b)=>a+b,0) / (played.length || 1);
+  const m = played.reduce((a, b) => a + b, 0) / (played.length || 1);
   const f = vals.map(v => v === undefined ? undefined : (v === null ? m : v));
-  const idx = f.map((v,i)=>[v,i,vals[i]===null?1:0]).filter(x=>x[0]!==undefined).sort((a,b)=>a[0]-b[0]||a[2]-b[2]).slice(0, r.dropped.length).map(x=>x[1]);
-  return vals.map((v,i)=> v === undefined ? '' : (idx.includes(i) ? '<span class="x2">'+(v===null?'F':v)+'</span>' : (v===null?'F':v))).filter(Boolean).join(' · ');
+  const idx = f.map((v, i) => [v, i, vals[i] === null ? 1 : 0]).filter(x => x[0] !== undefined).sort((a, b) => a[0] - b[0] || a[2] - b[2]).slice(0, r.dropped.length).map(x => x[1]);
+  return vals.map((v, i) => v === undefined ? '' : (idx.includes(i) ? '<span class="x2">' + (v === null ? 'F' : v) + '</span>' : (v === null ? 'F' : v))).filter(Boolean).join(' · ');
 }
 
+/* ---------- render ---------- */
 function render(){
   $('league').value = S.league; $('drop').value = String(S.drop);
-  $('roundLabel').textContent = 'Round ' + (S.round + 1) + ' of ' + ROUNDS;
-  $('rounds').innerHTML = Array.from({length: ROUNDS}, (_, i) => {
-    const done = S.debs.some(d => d.s[i] !== '');
-    return '<button data-r="'+i+'" aria-pressed="'+(i===S.round)+'" aria-label="Round '+(i+1)+(done?' (has scores)':'')+'">'+(i+1)+(done&&i!==S.round?'<span class="dot"></span>':'')+'</button>';
-  }).join('');
-  $('entry').innerHTML = S.debs.map((d, i) => {
-    const bad = d.s[S.round] !== '' && val(d.s[S.round]) === undefined;
-    return '<div class="line"><input class="nm" data-i="'+i+'" data-f="name" placeholder="Debater name" value="'+esc(d.name)+'" aria-label="Debater name">'
-      + '<input class="sc" data-i="'+i+'" data-f="school" placeholder="School" value="'+esc(d.school)+'" aria-label="School">'
-      + '<input class="pts'+(bad?' bad':'')+'" data-i="'+i+'" data-f="pts" inputmode="decimal" value="'+esc(d.s[S.round])+'" aria-label="Round '+(S.round+1)+' score for '+esc(d.name||'debater')+'">'
-      + '<button class="x" data-del="'+i+'" aria-label="Remove '+esc(d.name||'debater')+'">&times;</button></div>';
-  }).join('');
+  $('mEnter').setAttribute('aria-pressed', S.mode === 'enter'); $('mRoster').setAttribute('aria-pressed', S.mode === 'roster');
+  $('eyebrow').textContent = S.mode === 'enter' ? label(S.round) : 'Setup';
+  $('entryH').textContent = S.mode === 'enter' ? 'Enter scores' : 'Teams & roster';
+  $('left').innerHTML = S.mode === 'enter' ? entryHTML() : rosterHTML();
   updateStand();
 }
-
+function entryHTML(){
+  if (!S.teams.length) return '<p class="empty">No teams yet. Add your teams first, or load the example to see how it works.</p><div class="actions"><button class="p" id="goRoster">Add teams</button></div>';
+  const rounds = Array.from({length: ROUNDS}, (_, i) => {
+    const done = S.teams.some(t => t.res[i] || t.m.some(m => m.s[i] !== ''));
+    return '<button data-r="' + i + '" aria-pressed="' + (i === S.round) + '" aria-label="' + label(i) + (done ? ' (has entries)' : '') + '">' + (Math.floor(i / 2) + 1) + '.' + (i % 2 + 1) + (done && i !== S.round ? '<span class="dot"></span>' : '') + '</button>';
+  }).join('');
+  const sch = '<label>School <select id="filter"><option value="">All schools</option>' + S.schools.map(s => '<option' + (S.filter === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>';
+  const blocks = S.teams.map((t, ti) => {
+    if (S.filter && t.school !== S.filter) return '';
+    const res = t.res[S.round];
+    return '<div class="team"><div class="th"><span><b>' + esc(t.name || '(unnamed team)') + '</b><small>' + esc(t.school) + '</small></span>'
+      + '<span class="wl" role="group" aria-label="Result for ' + esc(t.name) + '"><button class="w" data-res="W" data-t="' + ti + '" aria-pressed="' + (res === 'W') + '">W</button><button class="l" data-res="L" data-t="' + ti + '" aria-pressed="' + (res === 'L') + '">L</button></span></div>'
+      + t.m.map((m, mi) => {
+        const v = m.s[S.round], bad = v !== '' && val(v) === undefined;
+        return '<div class="line"><span class="side">' + SIDE[mi] + '</span><span class="nm' + (m.name ? '' : ' none') + '">' + esc(m.name || 'No name') + '</span>'
+          + '<input class="pts' + (bad ? ' bad' : '') + '" data-t="' + ti + '" data-m="' + mi + '" inputmode="decimal" value="' + esc(v) + '" aria-label="' + label(S.round) + ' points for ' + esc(m.name || 'debater') + '"></div>';
+      }).join('') + '</div>';
+  }).join('');
+  return '<div class="seg" role="group" aria-label="Round">' + rounds + '</div><div class="where">' + sch + '</div>' + blocks
+    + '<p class="tip">Enter goes to the next debater. Leave a box empty if they were absent, type F for a forfeit. W / L is the team\'s result for this debate.</p>';
+}
+function rosterHTML(){
+  const opts = sel => S.schools.map(s => '<option' + (s === sel ? ' selected' : '') + '>' + esc(s) + '</option>').join('');
+  return '<label class="where" style="display:block">Schools (comma separated)<input class="t" id="schools" value="' + esc(S.schools.join(', ')) + '"></label>'
+    + S.teams.map((t, ti) => '<div class="rost"><select data-rt="' + ti + '" data-f="school" aria-label="School">' + opts(t.school) + '</select>'
+      + '<input class="t" data-rt="' + ti + '" data-f="name" placeholder="Team name, e.g. Grand Blanc A" value="' + esc(t.name) + '" aria-label="Team name">'
+      + t.m.map((m, mi) => '<input class="t" data-rt="' + ti + '" data-mi="' + mi + '" placeholder="' + (mi < 2 ? 'Affirmative ' + (mi + 1) : 'Negative ' + (mi - 1)) + '" value="' + esc(m.name) + '" aria-label="' + SIDE[mi] + ' speaker ' + (mi % 2 + 1) + '">').join('')
+      + '<div class="full"><button class="sm" data-delt="' + ti + '">Remove team</button></div></div>').join('')
+    + '<div class="actions"><button id="addTeam">+ Add team</button></div>'
+    + '<label class="where" style="display:block;margin-top:18px">Paste from Google Sheets (one team per row: School, Team, Aff 1, Aff 2, Neg 1, Neg 2)<textarea id="pasteBox"></textarea></label>'
+    + '<div class="actions"><button id="importBtn">Add pasted teams</button></div>';
+}
 function updateStand(){
-  const r = compute();
-  $('stand').innerHTML = r.length ? r.map(x => '<div class="row"><span class="pl">'+x.place+'</span><span class="n">'+esc(x.name)+(x.tied?'<span class="tie">tie</span>':'')+'</span><span class="a">'+x.average.toFixed(2)+'</span><span class="w">'+shown(x)+(x.forfeits?' · '+x.forfeits+' forfeit'+(x.forfeits>1?'s':'')+' filled in':'')+'</span></div>').join('')
-    : '<p class="empty">Enter a name and a score to see the standings.</p>';
-  $('sheet').innerHTML = '<div class="e">'+esc(S.league)+'</div><h2>Speaker results</h2>' + r.map(x => '<div class="l"><span><b>'+x.place+'</b>'+esc(x.name)+(x.school?' <span style="color:#5b647a;font-size:16px">'+esc(x.school)+'</span>':'')+'</span><b>'+x.average.toFixed(2)+'</b></div>').join('')
-    + '<div class="f">Average of each debater\'s best '+(ROUNDS-S.drop)+' of '+ROUNDS+' rounds. Forfeits count as the debater\'s own average over the rounds they debated.</div>';
+  const V = [['speakers', 'Speakers'], ['teams', 'Teams'], ['schools', 'Schools']];
+  $('views').innerHTML = V.map(v => '<button data-v="' + v[0] + '" aria-pressed="' + (S.view === v[0]) + '">' + v[1] + '</button>').join('');
+  const sp = speakers(), tm = teamsRank(), sc = schoolsRank();
+  let html = '';
+  if (S.view === 'speakers') html = sp.length ? sp.map(x => '<div class="row"><span class="pl">' + x.place + '</span><span class="n">' + esc(x.name) + '<small>' + esc(x.team || x.school) + '</small>' + (x.tied ? '<span class="tie">tie</span>' : '') + '</span><span class="a">' + x.average.toFixed(2) + '</span><span class="w">' + shown(x) + (x.forfeits ? ' · ' + x.forfeits + ' forfeit' + (x.forfeits > 1 ? 's' : '') + ' filled in' : '') + '</span></div>').join('') : '<p class="empty">Enter a score to see speaker standings.</p>';
+  else if (S.view === 'teams') html = tm.length ? tm.map(x => '<div class="row"><span class="pl">' + x.place + '</span><span class="n">' + esc(x.name) + '<small>' + esc(x.school) + '</small></span><span class="a">' + x.w + '–' + x.l + '</span><span class="w">' + x.res.map(r => r || '·').join(' ') + ' · ' + x.pts + ' speaker points (tiebreak)</span></div>').join('') : '<p class="empty">Mark a W or L for a team to see team standings.</p>';
+  else html = sc.length ? sc.map(x => '<div class="row"><span class="pl">' + x.place + '</span><span class="n">' + esc(x.name) + '<small>' + x.teams + ' team' + (x.teams > 1 ? 's' : '') + '</small></span><span class="a">' + x.w + '–' + x.l + '</span><span class="w">' + Math.round(x.rate * 100) + '% of debates won</span></div>').join('') : '<p class="empty">Mark a W or L for a team to see school standings.</p>';
+  $('stand').innerHTML = html;
+  const lines = (arr, f) => arr.map(f).join('');
+  $('sheet').innerHTML = '<div class="e">' + esc(S.league) + '</div><h2>Results</h2>'
+    + (tm.length ? '<h3>Team standings</h3>' + lines(tm, x => '<div class="l"><span><b>' + x.place + '</b>' + esc(x.name) + ' <span style="color:#5b647a;font-size:14px">' + esc(x.school) + '</span></span><b>' + x.w + '–' + x.l + '</b></div>') : '')
+    + (sc.length ? '<h3>School standings</h3>' + lines(sc, x => '<div class="l"><span><b>' + x.place + '</b>' + esc(x.name) + '</span><b>' + x.w + '–' + x.l + '</b></div>') : '')
+    + (sp.length ? '<h3>Speaker results</h3>' + lines(sp, x => '<div class="l"><span><b>' + x.place + '</b>' + esc(x.name) + ' <span style="color:#5b647a;font-size:14px">' + esc(x.team || x.school) + '</span></span><b>' + x.average.toFixed(2) + '</b></div>') : '')
+    + '<div class="f">Speaker average counts each debater\'s best ' + (ROUNDS - S.drop) + ' of ' + ROUNDS + ' rounds; a forfeit counts as that debater\'s own average. Teams are ranked by wins, then total speaker points.</div>';
 }
 
-// events
-$('rounds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.round = Number(b.dataset.r); save(); render(); } });
-$('entry').addEventListener('input', e => {
-  const t = e.target, i = Number(t.dataset.i), f = t.dataset.f; if (f === undefined) return;
-  if (f === 'pts') { S.debs[i].s[S.round] = t.value; t.classList.toggle('bad', t.value.trim() !== '' && val(t.value) === undefined); }
-  else S.debs[i][f] = t.value;
-  save(); updateStand();
+/* ---------- events ---------- */
+const left = $('left');
+left.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'goRoster') { S.mode = 'roster'; save(); render(); }
+  else if (b.dataset.r !== undefined) { S.round = Number(b.dataset.r); save(); render(); }
+  else if (b.dataset.res) { const t = S.teams[Number(b.dataset.t)]; t.res[S.round] = t.res[S.round] === b.dataset.res ? '' : b.dataset.res; save(); render(); }
+  else if (b.id === 'addTeam') { S.teams.push(newTeam()); save(); render(); const n = left.querySelectorAll('input[data-f=name]'); n[n.length - 1].focus(); }
+  else if (b.dataset.delt !== undefined) { if (confirm('Remove this team and its scores?')) { S.teams.splice(Number(b.dataset.delt), 1); save(); render(); } }
+  else if (b.id === 'importBtn') {
+    const lines = $('pasteBox').value.split(/\r?\n/).filter(l => l.trim());
+    lines.forEach((line, i) => { const c = line.split('\t').map(x => x.trim()); if (i === 0 && /^school/i.test(c[0])) return; if (c[0] && !S.schools.includes(c[0])) S.schools.push(c[0]); S.teams.push(newTeam(c[0], c[1], c.slice(2, 6))); });
+    save(); render();
+  }
 });
-$('entry').addEventListener('keydown', e => {
+left.addEventListener('change', e => { if (e.target.id === 'filter') { S.filter = e.target.value; save(); render(); } });
+left.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('pts')) { S.teams[Number(t.dataset.t)].m[Number(t.dataset.m)].s[S.round] = t.value; t.classList.toggle('bad', t.value.trim() !== '' && val(t.value) === undefined); save(); updateStand(); }
+  else if (t.id === 'schools') { S.schools = t.value.split(',').map(x => x.trim()).filter(Boolean); save(); updateStand(); }
+  else if (t.dataset.rt !== undefined) {
+    const tm = S.teams[Number(t.dataset.rt)];
+    if (t.dataset.mi !== undefined) tm.m[Number(t.dataset.mi)].name = t.value; else tm[t.dataset.f] = t.value;
+    save(); updateStand();
+  }
+});
+left.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.classList.contains('pts')) return;
   e.preventDefault();
-  const all = [...document.querySelectorAll('#entry .pts')], k = all.indexOf(e.target);
-  (all[k + 1] || $('nextBtn')).focus();
+  const all = [...left.querySelectorAll('.pts')], k = all.indexOf(e.target); if (all[k + 1]) all[k + 1].focus();
 });
-$('entry').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { S.debs.splice(Number(b.dataset.del), 1); if (!S.debs.length) S.debs.push(blank()); save(); render(); } });
-$('entry').addEventListener('paste', e => {
-  const text = (e.clipboardData || window.clipboardData).getData('text');
-  if (!/[\t\n]/.test(text)) return;
-  e.preventDefault();
-  const lines = text.split(/\r?\n/).filter(l => l.trim());
-  if (/^name\b/i.test(lines[0])) lines.shift();
-  let i = Number(e.target.dataset.i) || 0;
-  lines.forEach(line => {
-    const c = line.split('\t').map(x => x.trim());
-    if (!S.debs[i]) S.debs.push(blank());
-    S.debs[i] = { name: c[0] || '', school: c[1] || '', s: Array.from({length: ROUNDS}, (_, k) => c[2 + k] || '') };
-    i++;
-  });
-  save(); render();
-});
-$('addBtn').onclick = () => { S.debs.push(blank()); save(); render(); const n = document.querySelectorAll('#entry .nm'); n[n.length - 1].focus(); };
-$('nextBtn').onclick = () => { if (S.round < ROUNDS - 1) { S.round++; save(); render(); const p = document.querySelector('#entry .pts'); if (p) p.focus(); } };
+$('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; save(); updateStand(); } });
+$('mEnter').onclick = () => { S.mode = 'enter'; save(); render(); };
+$('mRoster').onclick = () => { S.mode = 'roster'; save(); render(); };
 $('drop').onchange = () => { S.drop = Number($('drop').value); save(); updateStand(); };
 $('league').oninput = () => { S.league = $('league').value; save(); updateStand(); };
 $('printBtn').onclick = () => print();
-$('newBtn').onclick = () => { if (confirm('Clear every debater and score?')) { S = { league: S.league, drop: S.drop, round: 0, debs: [blank(), blank(), blank(), blank()] }; save(); render(); } };
-
+$('newBtn').onclick = () => { if (confirm('Clear every team and score?')) { S.teams = []; S.round = 0; S.mode = 'roster'; save(); render(); } };
+$('exBtn').onclick = () => {
+  if (S.teams.length && !confirm('Replace what is entered with the example?')) return;
+  S.league = 'EXAMPLE league (sample data)'; S.schools = DEFAULT_SCHOOLS.slice(); S.mode = 'enter'; S.round = 1;
+  const names = [['Maya Chen','Jordan Reyes','Priya Nair','Sam Ortiz'],['Lena Fischer','Eli Brooks','Ava Kim','Noah Webb'],['Zoe Hart','Owen Diaz','Ivy Park','Max Cole']];
+  const sc = [[28,27,27,26],[25,24,29,26],[27,28,26,25]];
+  S.teams = [['Grand Blanc','Grand Blanc A'],['Frankenmuth','Frankenmuth A'],['Birch Run','Birch Run A']].map((x, i) => {
+    const t = newTeam(x[0], x[1], names[i]);
+    for (let r = 0; r < 2; r++) { t.res[r] = (i + r) % 2 ? 'L' : 'W'; t.m.forEach((m, k) => m.s[r] = String(sc[i][k] + (r ? 1 : 0))); }
+    return t;
+  });
+  save(); render();
+};
 load(); render();
 </script>
 </body>
